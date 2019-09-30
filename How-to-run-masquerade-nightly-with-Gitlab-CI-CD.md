@@ -1,11 +1,13 @@
-We use Gitlab CI/CD to run Masquerade nightly and create an off-site anonimized backup. We have a project group for each client, and inside that group we create a new project called 'anonimize' (you may call this whatever you like).
+We use Gitlab CI/CD to run Masquerade nightly and create an off-site anonymized backup. We have a project group for each client, and inside that group we create a new project called 'anonymize' (you may call this whatever you like).
+
+We fetch the uploaded database from a S3 bucket (it is uploaded nightly from the production server), import it into a database, anonymize it and re-upload it to the S3 bucket. This way, the anonymization procedure happens totally separate from the production server, eliminating the off-chance we accidentally anonymize the production database.
 
 In this project, we have one file; `.gitlab-ci.yml`. This is its contents:
 
 ```
 image: path-to-our-masquerade-container
 
-database-anonimization:
+database-anonymization:
     tags:
         - database
     
@@ -27,7 +29,7 @@ database-anonimization:
         # Configure MySQL
         - printf "[client]\nuser = ${MYSQL_USER}\npassword = ${MYSQL_ROOT_PASSWORD}\nhost = mysql" > ~/.my.cnf; date
         
-        # Anonimize database
+        # Anonymize database
         - ~/.local/bin/aws s3 cp s3://s3-bucket-here/stripped.sql - | grep -v INFORMATION_SCHEMA.SESSION_VARIABLES | sed -s 's/ROW_FORMAT=\"*FIXED\"*//' | mysql ${MYSQL_DATABASE}; date
         - masquerade run --prefix=${PREFIX} --platform=magento2  --host=mysql --database=${MYSQL_DATABASE} --username=${MYSQL_USER} --password=${MYSQL_ROOT_PASSWORD} --locale=${LOCALE}; date
         - mysqldump ${MYSQL_DATABASE} > anon.sql; date
@@ -40,7 +42,7 @@ database-anonimization:
 
 ```
 
-We use a Docker container for Masquerade - it also contains MySQL for the database to be anonimized in. This is the `Dockerfile` for it:
+We use a Docker container for Masquerade - it also contains MySQL for the database to be anonymized in. This is the `Dockerfile` for it:
 
 ```
 FROM romeoz/docker-apache-php:7.1
