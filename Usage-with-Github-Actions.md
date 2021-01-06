@@ -1,4 +1,4 @@
-Thanks to @Tjitse-E
+Thanks to @Tjitse-E [source](https://gist.github.com/Tjitse-E/c9c77f5aa5ff73ee229fe245938120f9)
 
 ```yaml
 name: Fetch DB, anonymize and upload to S3
