@@ -1,3 +1,5 @@
+Thanks to @johnorourke for writing this up
+
 ## Set up:
 
 * create an ssh account which your developers can access, to be used for storing anonymised files, eg. developers@some.host
@@ -70,4 +72,3 @@ pipelines:
 
 * configure this in the Pipelines section of the bitbucket repository
 
-Thanks to @johnorourke for writing this up
