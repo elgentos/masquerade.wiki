@@ -7,6 +7,8 @@ kiwicommerce/module-enhanced-smtp
 kiwicommerce/module-login-as-customer
 ```
 
+`config/magento2/kiwicommerce.yaml`
+
 ```
 kiwicommerce:
   kiwicommerce_login_as_customer:
