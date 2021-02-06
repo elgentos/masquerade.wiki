@@ -1,15 +1,3 @@
-To use when you are using any of the following extensions:
-
-```
-kiwicommerce/module-admin-activity
-kiwicommerce/module-customer-password
-kiwicommerce/module-enhanced-smtp
-kiwicommerce/module-login-as-customer
-```
-
-`config/magento2/kiwicommerce.yaml`
-
-```
 kiwicommerce:
   kiwicommerce_login_as_customer:
     columns:
@@ -30,6 +18,7 @@ kiwicommerce:
       remote_ip:
         formatter: ipv4
   kiwicommerce_customer_password_log:
+    pk: passwordlog_id
     columns:
       customer_email:
         formatter: email
@@ -41,4 +30,3 @@ kiwicommerce:
         formatter: email
       email_subject:
         formatter: sentence
-```
