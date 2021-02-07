@@ -1,3 +1,5 @@
+`config/magento2/mageplaza.yaml`
+
 For `mageplaza/magento-2-blog-extension` and `mageplaza/module-smtp`
 
 ```
