@@ -18,4 +18,20 @@ amasty:
         formatter: sentence
       message_text:
         formatter: sentence
+  amasty_amrma_request:
+    pk: id
+    columns:
+      email:
+        formatter: email
+      customer_firstname:
+        formatter: firstName
+      customer_lastname:
+        formatter: lastName
+      notes:
+        formatter: paragraph
+  am_customform_answer:
+    pk: answer_id
+    columns:
+      ip:
+        formatter: ipv4
 ```
