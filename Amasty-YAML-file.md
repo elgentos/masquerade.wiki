@@ -6,6 +6,11 @@ Amasty_HidePrice
 
 ```
 amasty:
+  amasty_gdpr_consent_log:
+    pk: id
+    columns:
+      logged_email:
+        formatter: email
   amasty_groupcat_request:
     columns:
       name:
