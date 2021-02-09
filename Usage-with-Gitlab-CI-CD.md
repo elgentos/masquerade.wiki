@@ -45,7 +45,7 @@ database-anonymization:
 We use a Docker container for Masquerade - it also contains MySQL for the database to be anonymized in. This is the `Dockerfile` for it:
 
 ```
-FROM romeoz/docker-apache-php:7.1
+FROM romeoz/docker-apache-php:7.2
 MAINTAINER Peter Jaap Blaakmeer <peterjaap@elgentos.nl>
 
 RUN apt-get update
