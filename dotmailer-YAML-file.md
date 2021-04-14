@@ -8,7 +8,7 @@ dotmailer:
       email:
         formatter: email
   email_contact:
-    pk: id
+    pk: email_contact_id
     columns:
       email:
         formatter: email
